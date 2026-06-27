@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Glowaura | متجر مستحضرات التجميل</title>
+    <style>
+        :root {
+            --primary-color: #FFD700;
+            --secondary-color: #111111;
+            --text-light: #FFFFFF;
+            --text-dark: #1A1A1A;
+            --card-bg: #1A1A1A;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #0A0A0A;
+            color: var(--text-light);
+            line-height: 1.6;
+        }
+
+        header {
+            background-color: var(--secondary-color);
+            border-bottom: 2px solid var(--primary-color);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            color: var(--primary-color);
+            font-size: 1.8rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        nav a {
+            color: var(--text-light);
+            text-decoration: none;
+            margin-right: 1.5rem;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--primary-color);
+        }
+
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://images.unsplash.com/photo-1596462502278-27bfdc403348?q=80&w=1000&auto=format&fit=crop') center/cover;
+            height: 60vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 1rem;
+        }
+
+        .hero h1 {
+            color: var(--primary-color);
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin-bottom: 2rem;
+        }
+
+        .btn {
+            background-color: var(--primary-color);
+            color: var(--text-dark);
+            padding: 0.8rem 2rem;
+            border: none;
+            border-radius: 4px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            text-decoration: none;
+            transition: background-color 0.3s, transform 0.2s;
+        }
+
+        .btn:hover {
+            background-color: #E6C200;
+            transform: translateY(-2px);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+        }
+
+        .section-title {
+            text-align: center;
+            color: var(--primary-color);
+            margin-bottom: 3rem;
+            font-size: 2rem;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 3px;
+            background-color: var(--primary-color);
+            margin: 0.5rem auto 0;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .product-card {
+            background-color: var(--card-bg);
+            border: 1px solid #2A2A2A;
+            border-radius: 8px;
+            overflow: hidden;
+            transition: transform 0.3s, border-color 0.3s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary-color);
+        }
+
+        .product-img {
+            width: 100%;
+            height: 250px;
+            background-color: #222;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #555;
+        }
+
+        .product-info {
+            padding: 1.5rem;
+        }
+
+        .product-title {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .product-price {
+            color: var(--primary-color);
+            font-size: 1.3rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+        }
+
+        .faq-section {
+            background-color: var(--secondary-color);
+            padding: 4rem 2rem;
+            border-top: 1px solid #2A2A2A;
+        }
+
+        .faq-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            background-color: #1A1A1A;
+            border: 1px solid #2A2A2A;
+            margin-bottom: 1rem;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .faq-question {
+            padding: 1.5rem;
+            font-weight: bold;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            user-select: none;
+        }
+
+        .faq-question:hover {
+            color: var(--primary-color);
+        }
+
+        .faq-question::after {
+            content: '▼';
+            font-size: 0.8rem;
+            color: var(--primary-color);
+            transition: transform 0.3s;
+        }
+
+        .faq-item.active .faq-question::after {
+            transform: rotate(180deg);
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+            background-color: #151515;
+            color: #CCCCCC;
+        }
+
+        .faq-answer-content {
+            padding: 1.5rem;
+            border-top: 1px solid #2A2A2A;
+        }
+
+        footer {
+            background-color: #050505;
+            text-align: center;
+            padding: 2rem;
+            border-top: 1px solid #1A1A1A;
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            nav {
+                display: flex;
+                gap: 1rem;
+                margin-top: 0.5rem;
+            }
+            nav a {
+                margin: 0;
+            }
+            .hero h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">Glowaura</div>
+        <nav>
+            <a href="#home">الرئيسية</a>
+            <a href="#products">المنتجات</a>
+            <a href="#faq">الأسئلة الشائعة</a>
+        </nav>
+    </header>
+
+    <section class="hero" id="home">
+        <h1>إشراقة فريدة تبرز جمالك</h1>
+        <p>اكتشفي تشكيلتنا الفاخرة من مستحضرات التجميل المصممة خصيصاً لتمنحك العناية الكاملة والمظهر المتألق الذي تستحقينه.</p>
+        <a href="#products" class="btn">تسوقي الآن</a>
+    </section>
+
+    <main class="container" id="products">
+        <h2 class="section-title">أحدث المنتجات</h2>
+        <div class="products-grid">
+            <div class="product-card">
+                <div class="product-img">
+                    <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#FFD700" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22a7 7 0 0 0 7-7c0-4.3-7-11-7-11S5 10.7 5 15a7 7 0 0 0 7 7z"/></svg>
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">سيروم النضارة الفائق</h3>
+                    <div class="product-price">250 د.م.</div>
+                    <button class="btn" style="width: 100%;">إضافة للسلة</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-img">
+                    <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#FFD700" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">كريم الترطيب المخملي</h3>
+                    <div class="product-price">180 د.م.</div>
+                    <button class="btn" style="width: 100%;">إضافة للسلة</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-img">
+                    <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#FFD700" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/></svg>
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">مجموعة العناية المتكاملة</h3>
+                    <div class="product-price">420 د.م.</div>
+                    <button class="btn" style="width: 100%;">إضافة للسلة</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <section class="faq-section" id="faq">
+        <h2 class="section-title">الأسئلة الشائعة (FAQ)</h2>
+        <div class="faq-container">
+            <div class="faq-item">
+                <div class="faq-question">هل المنتجات طبيعية وآمنة للبشرة؟</div>
+                <div class="faq-answer">
+                    <div class="faq-answer-content">
+                        نعم، جميع منتجاتنا مستخلصة من مواد طبيعية وعضوية 100%، ومختبرة طبياً لضمان سلامتها على جميع أنواع البشرة بما فيها البشرة الحساسة.
+                    </div>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">كم تستغرق مدة الشحن والتوصيل؟</div>
+                <div class="faq-answer">
+                    <div class="faq-answer-content">
+                        يستغرق التوصيل داخل المدن الرئيسية من 24 إلى 48 ساعة، بينما قد يستغرق من 3 إلى 5 أيام عمل لباقي المناطق والمحافظات.
+                    </div>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">ما هي خيارات الدفع المتاحة؟</div>
+                <div class="faq-answer">
+                    <div class="faq-answer-content">
+                        نوفر خدمة الدفع عند الإستلام (Cash on Delivery) لضمان راحتكم وثقتكم، بالإضافة إلى إمكانية الدفع الآمن عبر البطاقات البنكية.
+                    </div>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">هل يمكنني إرجاع أو استبدال المنتج؟</div>
+                <div class="faq-answer">
+                    <div class="faq-answer-content">
+                        نعم، يمكنك استبدال أو استرجاع المنتج خلال 7 أيام من تاريخ الاستلام، بشرط أن يكون المنتج في حالته الأصلية وغلافه غير مفتوح.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Glowaura. جميع الحقوق محفوظة.</p>
+    </footer>
+
+    <script>
+        document.querySelectorAll('.faq-question').forEach(question => {
+            question.addEventListener('click', () => {
+                const item = question.parentElement;
+                const answer = item.querySelector('.faq-answer');
+                
+                if (item.classList.contains('active')) {
+                    answer.style.maxHeight = null;
+                    item.classList.remove('active');Normally I can help with things like this, but I don't seem to have access to that content. You can try again or ask me for something else.
